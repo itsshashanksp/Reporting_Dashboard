@@ -14,14 +14,14 @@ Only implemented frontend behavior appears in this inventory. Backend capabiliti
 | Sorting | Supported | Report multi-sort; dashboard table sends its first active sort |
 | Query grouping | Supported | Authored JSON `groupBy`/HAVING; SQL grouping remains in the resource |
 | Reporting-grid grouping | Supported | JSON-authored nested expandable groups, subtotals and grand total; no runtime group builder |
-| Pagination | Supported | Server paging, page size 10, deterministic SQL Resource ordering |
+| Pagination | Supported | Server paging with validated configurable page sizes and deterministic SQL Resource ordering |
 | Column visibility | Supported | Configuration-driven visibility |
 | Column ordering/sizing | Partially supported | Runtime grid interaction, not persisted |
 | Export | Supported | CSV/Excel current view and configured all-row flows |
 | Saved reports | Partially supported | Browser-local filter/sort/page views only |
 | Dashboards | Supported | Responsive JSON-authored layouts and shared filters |
 | Stat/table widgets | Supported | Shared request pipeline; table paging/sort/export |
-| Chart widgets | Partially supported | Basic bar/line/pie rendering only |
+| Chart widgets | Supported | Column, horizontal Bar, Line, Area, Pie, Doughnut, Treemap and Radial Bar through the shared renderer |
 | Report actions | Partially supported | Refresh, export, and local save; no write/CRUD actions |
 | Responsive/mobile UI | Supported | Labeled cards, compact paging, pull-to-refresh and action sheets |
 | Caching | Supported | In-memory TTL cache and in-flight deduplication |
@@ -53,7 +53,7 @@ Only implemented frontend behavior appears in this inventory. Backend capabiliti
 - Multi-column server sorting on reports and first-column server sorting on dashboard tables.
 - Initial top-level sort is reflected in AG Grid's visible sort state.
 - Sortable backend output aliases where permitted.
-- Server pagination for report pages/dashboard tables with page size 10 by default and first/previous/next/last controls.
+- Server pagination for report pages/dashboard tables with validated configurable page sizes and first/previous/next/last controls.
 - Shared compact mobile pagination; report widgets use it client-side over their returned rows.
 
 ## Grouping and presentation
@@ -75,12 +75,13 @@ Only implemented frontend behavior appears in this inventory. Backend capabiliti
 
 - Responsive configured dashboard layout, shared dashboard filters, manual refresh, and interval refresh.
 - Inline JSON/SQL Resource definitions, report-backed widgets, and optional reusable widget definitions.
-- Report, stat, table, and bar/line/pie chart widgets.
+- Report, stat, table, and Column/Bar/Line/Area/Pie/Doughnut/Treemap/Radial Bar chart widgets.
+- Compatible table/chart presentation switching with independent presentation queries, state and export rules.
 - Table widget server paging, sorting, multiple selection, current-view export, and batched all-row export. Reporting table widgets use complete-result grouping and all-row export.
 
 ## Export
 
-- CSV and Excel.
+- CSV and Excel for reports/tables; PNG, SVG, CSV and Excel for charts.
 - Configurable filenames and current/all scopes.
 - Mobile More/Export bottom-sheet presentation using the existing action state/handlers.
 
@@ -90,7 +91,7 @@ Only implemented frontend behavior appears in this inventory. Backend capabiliti
 - Interactive nested filter groups, operator selection, global multi-field search, or AG Grid column-filter requests.
 - Runtime group builders, drag-to-group controls, or grouping personalization.
 - Column chooser, runtime show/hide/reset, or persisted column layouts.
-- PDF/print/email export, chart export, or scheduled delivery.
+- PDF/print/email export or scheduled delivery.
 - Report create/edit/delete/upsert actions. The backend Write API exists, but the frontend has no mutation schema, forms, or handlers.
 - UNION/UNION ALL report configuration, routines, metadata browser, transactions, or bulk writes.
 - Frontend-side authorization (the backend authorizes every request), tenants, a `data-operator` UI, favorites, drill-down, audit UI, report designer, or dashboard builder.

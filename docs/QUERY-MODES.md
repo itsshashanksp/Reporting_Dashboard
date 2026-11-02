@@ -4,7 +4,9 @@ Every report and non-report data widget selects exactly one active data source. 
 
 ## JSON request mode
 
-Use top-level `request` with `action: "select"`. The request is sent to the Generic SQL API after runtime filter, sort and pagination state is merged into it.
+Use top-level `request` with `action: "select"`. The request is sent to
+Framework after runtime filter, sort, pagination, and database state is merged
+into it.
 
 ```json
 {

@@ -1,6 +1,10 @@
 # Changelog
 
-All notable frontend changes. The repository has no release tags: `package.json` is `0.0.0` and the displayed application version (`src/config/version.ts`) is `1.0.0-dev`. Everything below is therefore **unreleased**. When a release is cut, move the shipped entries under a version heading.
+All notable Dashboard changes. The repository has no release tags. The package
+metadata and displayed application version are both `1.0.0-dev`, so everything
+below remains **unreleased**. When a release is cut, move the shipped entries
+under a version heading. Frontend and Framework releases are versioned
+independently.
 
 Commit hashes refer to this repository. Entries are grouped by type; within a group, the newest come first.
 

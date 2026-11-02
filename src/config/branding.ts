@@ -7,12 +7,12 @@ export interface ApplicationBranding {
 }
 
 export const APPLICATION_BRANDING: Readonly<ApplicationBranding> = {
-  applicationName: "Reporting Dashboard",
-  shortName: "Sigma Reporting",
-  browserTitle: "Sigma Reporting Framework",
+  applicationName: "Dashboard",
+  shortName: "Dashboard",
+  browserTitle: "Dashboard",
   description:
-    "An open-source, configurable reporting and analytics framework for interactive dashboards, data visualization, and business reporting.",
-  favicon: "https://avatars.githubusercontent.com/u/350623603?s=96&v=4",
+    "A configuration-driven reporting and analytics platform for building interactive dashboards, reports, and data visualizations.",
+  favicon: null,
 } as const;
 
 export function getApplicationPageTitle(

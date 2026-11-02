@@ -69,6 +69,12 @@ In development, the client rewrites `localhost` ↔ `127.0.0.1` in `VITE_API_URL
 | `write` | `data-operator` ("Data Operator") | **Not assignable**: there are no write features (roadmap 37) |
 | `read` | `read-only` ("Read Only") | Assignable, and the default for new users |
 
+When a capability is disabled, its role is omitted from User Management; the
+flag does not revoke an existing backend identity or authorize API access.
+Framework validates every action and remains authoritative. In particular,
+`write: false` prevents Dashboard from offering the Data Operator role and no
+current Dashboard workflow emits CRUD requests.
+
 ## User Management (`/settings/users`)
 
 Only users whose `frontendRole` is `application-administrator` can reach this page. `/settings` shows a link to it for admins, and "No settings are available for your account" for everyone else.

@@ -1,6 +1,10 @@
 # Frontend architecture
 
-The application is a configuration-driven React single-page app. At build time it discovers JSON definitions, then validates and normalizes them. At runtime it adds the user's filter, sort, and page state to a request, posts the request to one Generic SQL API endpoint, validates the response, and renders the rows.
+Dashboard is a configuration-driven React single-page application. At build
+time it discovers JSON definitions, then validates and normalizes them. At
+runtime it adds the user's filter, sort, page, database, and presentation state
+to a request, posts the request to one Framework API endpoint, validates the
+response, and renders the result.
 
 ## Startup and routing
 

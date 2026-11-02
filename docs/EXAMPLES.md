@@ -20,6 +20,7 @@ IDs, update menu references, and rebuild.
 | `dashboards/combined-dashboard-widget-filters.json` | Shared dashboard date filtering combined with widget-local filters |
 | `dashboards/dynamic-widget-runtime-filters.json` | Widget-local dropdowns populated by JSON Query `dynamicOptions` |
 | `dashboards/referenced-widget-runtime-filters.json` | Instance-local filters on reusable `widgetId` and referenced `reportId` widgets |
+| `dashboards/presentation-switching-dashboard.json` | Compatible Table/Chart presentation switching, presentation-specific requests, table paging, and independent exports |
 | `widgets/customer-summary.json` | Reusable SQL Resource table definition |
 | `menu.json` | Nested dashboards, reports, and a direct route |
 
@@ -29,8 +30,14 @@ IDs, update menu references, and rebuild.
 - `reports/filter-catalog-report.json` is the complete ordinary report/filter/grid reference.
 - `reports/json-query-report.json` and `reports/sql-resource-report.json` are the complete references for the two mutually exclusive data-source modes.
 - `reports/reporting-grid-report.json` is the complete Reporting Grid reference, including nested groups, aggregations, totals, generated-row pagination, and grouped export.
+- `dashboards/presentation-switching-dashboard.json` is the focused reference
+  for switching compatible table and chart views without changing widget
+  identity or layout. Table mode deliberately has no preview request; chart
+  mode uses the shared live preview and chart customization pipeline.
 
 Mutually exclusive data-source modes and chart-versus-table export formats intentionally remain in separate valid documents.
+
+## Dashboard SQL Resources in use
 
 The illustrative schema uses `DemoOrders`, `DemoCustomers`, and
 `DemoShipments`. Replace these names and logical database IDs with objects from

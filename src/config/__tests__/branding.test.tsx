@@ -25,8 +25,13 @@ function TitleHarness({ title }: { title?: string }) {
 
 describe("application branding", () => {
     it("provides the default public application branding", () => {
-        expect(APPLICATION_BRANDING.applicationName.trim()).not.toBe("");
-        expect(APPLICATION_BRANDING.browserTitle.trim()).not.toBe("");
+        expect(APPLICATION_BRANDING).toEqual({
+            applicationName: "Dashboard",
+            shortName: "Dashboard",
+            browserTitle: "Dashboard",
+            description: "A configuration-driven reporting and analytics platform for building interactive dashboards, reports, and data visualizations.",
+            favicon: null,
+        });
     });
 
     it("builds default, custom, and fallback browser titles", () => {
@@ -53,6 +58,12 @@ describe("application branding", () => {
         expect(target.head.querySelectorAll('link[rel~="icon"]')).toHaveLength(1);
         expect(target.head.querySelector<HTMLLinkElement>('link[rel~="icon"]')?.getAttribute("href")).toBe(customBranding.favicon);
         expect(target.head.querySelector<HTMLMetaElement>('meta[name="description"]')?.content).toBe(customBranding.description);
+    });
+
+    it("uses the bundled favicon when the public identity has no custom asset", () => {
+        const target = document.implementation.createHTMLDocument();
+        applyApplicationBranding(target);
+        expect(target.head.querySelector<HTMLLinkElement>('link[rel~="icon"]')?.getAttribute("href")).toBe("/favicon.svg");
     });
 
     it("updates page titles without leaving a stale title after navigation or unmount", () => {

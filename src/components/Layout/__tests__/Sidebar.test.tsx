@@ -55,8 +55,10 @@ describe("Sidebar", () => {
     });
 
     it("renders branding and nested report navigation", () => {
-        renderSidebar();
-        expect(screen.getAllByText(APPLICATION_BRANDING.applicationName)).toHaveLength(2);
+        const { container } = renderSidebar();
+        const brands = container.querySelectorAll(".application-brand");
+        expect(brands).toHaveLength(2);
+        brands.forEach(brand => expect(brand.textContent).toBe(APPLICATION_BRANDING.applicationName));
         fireEvent.click(screen.getByRole("button", { name: "Reports" }));
         expect(screen.getByRole("link", { name: "Customer Report" })).toBeTruthy();
         expect(screen.getByRole("link", { name: "Item Report" })).toBeTruthy();
@@ -66,7 +68,7 @@ describe("Sidebar", () => {
         const { container } = renderSidebar();
         fireEvent.click(screen.getByRole("button", { name: "Collapse navigation" }));
         expect(container.querySelector("nav")?.getAttribute("data-collapsed")).toBe("true");
-        expect(screen.getByText("Dashboard")).toBeTruthy();
+        expect(screen.getByRole("link", { name: "Dashboard" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "Expand navigation" })).toBeTruthy();
     });
 

@@ -3,13 +3,13 @@
 ## Prerequisites
 
 - **Node.js 22** (the version CI uses) and the npm that ships with it. Newer versions may work; Node 24.19 was used for the local checks on 2026-10-16.
-- For live data: a running Generic SQL API backend with **user setup completed** and an account that has frontend access. The test suite does not need a backend.
+- For live data: a running [Framework](https://github.com/sigmasoftwaresolutions/Framework) backend with **user setup completed** and an account that has frontend access. The test suite does not need a backend.
 
 ## Install
 
 ```bash
-git clone git@github.com:itsshashanksp/Generic_Reporting_Framework.git
-cd Generic_Reporting_Framework
+git clone https://github.com/sigmasoftwaresolutions/Dashboard.git
+cd Dashboard
 npm ci
 ```
 

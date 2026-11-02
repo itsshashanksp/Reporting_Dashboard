@@ -70,12 +70,13 @@ Until a database is resolved, no report or widget request is sent, so nothing ca
 
 ## Chart customization
 
-Application Administrators can preview and save compatible `bar`, `line`, and
-`pie` chart types from the existing Customize dialog. Doughnut remains a pie
-appearance. Type and both color maps are saved atomically through the existing
-authorized, revision-checked dashboard writer. Reset remains a draft until Save
-and restores the authored presentation captured before the first customization.
-Cancel discards the draft, and chart image exports use the saved rendered type.
+Application Administrators can preview and save compatible Column, horizontal
+Bar, Line, Area, Pie, Doughnut, Treemap, and Radial Bar presentations from the
+existing Customize dialog. Type, orientation, number presentation, and both
+color maps are saved atomically through the existing authorized,
+revision-checked dashboard writer. Reset remains a draft until Save and restores
+the authored presentation captured before the first customization. Cancel
+discards the draft, and chart image exports use the saved rendered type.
 
 Proportional charts identify categories automatically: Pie and Doughnut use
 collision-aware category/value labels, while Pie, Doughnut, Treemap, and Radial

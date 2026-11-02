@@ -20,8 +20,9 @@ The framework currently uses one canonical configuration format. It has no versi
 | Pagination/sorting | grid | report pagination core | modern presentation controls optional | filter and widget catalogs |
 | Reporting Grid | grid | enabled plus non-empty groups when enabled | expansion, group-header totals, subtotals, grand total and export behavior have documented defaults | reporting-grid report |
 | Widgets | widget | id, type, title and data definition/reference | layout and visibility optional | widget catalog and reusable widget |
+| Widget presentation switching | widget | default view plus at least two allowed views | compatible Table/Chart state and exports remain independent | presentation-switching dashboard |
 | Stat formatting | widget | valueField | number format default | widget catalog |
-| Charts | chart | chart type, xField, yField | appearance and presentation optional | widget catalog |
+| Charts | chart | chart type, xField, yField | Column/Bar, Line, Area, Pie, Doughnut, Treemap and Radial Bar presentation options are optional | widget catalog |
 | Chart colors | chart | none | built-in palette when maps are omitted | widget catalog |
 | Report/table exports | export | enabled and formats when configured | filename and scopes optional | reporting-grid report |
 | Chart exports | export | enabled and formats when configured | filename optional | widget catalog |

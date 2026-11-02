@@ -1,6 +1,8 @@
 # Deployment and hosting
 
-The frontend builds to static files. Any web server that can serve static files can host it, as long as it meets the requirements below. Deploying the Generic SQL API itself is a backend responsibility and is not covered here.
+Dashboard builds to static files. Any web server that can serve static files can
+host it when the requirements below are met. Deploying Framework is a backend
+responsibility and is not covered here.
 
 **Verification status.** The build and its production API-URL check are verified: `npm run build` passes locally and in CI. The repository contains **no** server configuration, and no hosting setup was tested as part of this documentation. The IIS and Nginx snippets below are *unverified examples* written from the frontend's requirements. Test them in your environment before relying on them.
 
@@ -11,7 +13,7 @@ The frontend builds to static files. Any web server that can serve static files 
 | Serve `dist/` from the **site root** (`/`) | `index.html` references `/assets/…` and `/favicon.svg` by absolute path, and the router has no `basename`. Hosting under a sub-path such as `/reports/` is **not supported** without a code change |
 | Fallback to `/index.html` for unknown paths | Routes such as `/dashboard/bill-dashboard`, `/report/item`, and `/settings/users` are client-side. Reloading the page or opening a deep link must still return `index.html` |
 | Exclude the API path from that fallback | `POST /api` must reach the backend, not `index.html` |
-| Route `/api` to the Generic SQL API on the **same origin** | Production builds use `VITE_API_URL=/api` (`.env.production`). The cookie session and CSRF protection depend on the API being same-site (see [API origin](#api-origin)) |
+| Route `/api` to Framework on the **same origin** | Production builds use `VITE_API_URL=/api` (`.env.production`). The cookie session and CSRF protection depend on the API being same-site (see [API origin](#api-origin)) |
 | HTTPS in production | Required for a secure session cookie. Cookie flags are set by the backend |
 
 ## Build
@@ -45,7 +47,7 @@ server {
     server_name reports.example.com;
     root /var/www/generic-reporting/dist;
 
-    # API: route to the Generic SQL API (see the backend deployment docs).
+    # API: route to Framework (see the backend deployment documentation).
     location = /api {
         # proxy_pass / fastcgi_pass to the backend entry point
     }

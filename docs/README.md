@@ -1,4 +1,4 @@
-# Frontend documentation
+# Dashboard documentation
 
 These documents describe the current frontend implementation. If you are new, read them in this order: [Getting started](GETTING-STARTED.md) → [Architecture](ARCHITECTURE.md) → [Configuration](CONFIGURATION.md) with [`examples/`](../examples/).
 
@@ -24,6 +24,7 @@ These documents describe the current frontend implementation. If you are new, re
 | [Testing](TESTING.md) | Test strategy, coverage areas, CI |
 | [Deployment and hosting](DEPLOYMENT.md) | Build, hosting requirements, server examples, post-deploy checks, rollback |
 | [Troubleshooting](TROUBLESHOOTING.md) | Error messages and their fixes |
+| [Documentation audit inventory](DOCUMENTATION-AUDIT.md) | DOCS-0020 review scope, ownership, and consolidation decisions |
 | [Live validation: database selector](validation/DATABASE-SELECTOR-LIVE-TEST.md) | Manual two-database test procedure (roadmap V3; outstanding) |
 
 ## Contracts and status
@@ -39,3 +40,7 @@ These documents describe the current frontend implementation. If you are new, re
 | [Changelog](../CHANGELOG.md) | Change history |
 
 Where documents overlap, this one wins: the **Configuration reference** for the schema, **Feature behavior** for runtime behavior, and the **Roadmap** for status.
+
+The backend HTTP contract is canonical in the Framework
+[API documentation](https://github.com/sigmasoftwaresolutions/Framework/blob/main/docs/API.md).
+This repository documents only the subset Dashboard constructs and consumes.

@@ -1,8 +1,12 @@
 # Frontend roadmap
 
-This is the single authoritative roadmap for the Generic Reporting Framework **frontend**. A status describes the executable frontend code in this repository; backend capability, plans, or configuration alone never make an item complete. Backend work appears here only as an external dependency.
+This is the single authoritative Dashboard roadmap. A status describes the
+executable frontend code in this repository; Framework capability, plans, or
+configuration alone never make an item complete. Backend work appears here only
+as an external dependency.
 
-Last reconciled: 2026-10-16, against `main` at `15200c5` (Git history, source, tests, and the previous roadmap versions).
+Last reconciled: 2026-11-02, against `main` at `5aa7cc5` (Git history,
+source, tests, and the previous roadmap versions).
 
 ## Status vocabulary
 
@@ -18,7 +22,7 @@ An item is completed only when runtime behavior, validation, tests, accessibilit
 
 ## What to do next
 
-1. **Next actionable frontend item: 39 Chart engine, starting with a scope decision (S1).** It is the earliest planned item that is neither completed nor waiting on another system. It cannot be built yet, though: its remaining scope ("multi-series configuration, formatting, accessibility, interactions, and chart export") has no acceptance criteria, so S1 must define them first. Every item before it is completed or blocked (see the tables below).
+1. **Next actionable frontend decision: the remaining scope of 39 Chart engine (S1).** The shared engine now provides all documented single-series chart types, formatting, accessibility summaries, responsive presentation, customization, and export. Multi-series configuration and any additional interactions still need explicit acceptance criteria before implementation.
 2. **Waiting on owners (no frontend work possible):** 37 needs the Gate 0 decisions in its [decision register](design/REPORT-ACTIONS.md#7-decision-register-gate-0); 47 needs E1; the R3 and database-selector checks need V1 and V3.
 3. **Do not reopen** R3 or 47's implementation. Column personalization was removed and is deferred (see below).
 
@@ -44,7 +48,7 @@ These items are not frontend implementation tasks. Do not investigate them again
 | D1/D3 (37) | Backend `FrontendCapabilityPolicy::WRITE` (currently `false`), and a database login/profile with write rights limited to the intended tables | Step 5 of 37 | Backend and database owners |
 | V1 (R3) | Live-backend check of report "Export all": a report with more than 10,000 matching rows exports completely, in 1,000-row pages, against a running backend | Calling R3 verified beyond mocked tests | Unassigned; needs a test backend environment (can share E1's) |
 | V3 (database selector) | Live check (reports and dashboards; procedure in [validation/DATABASE-SELECTOR-LIVE-TEST.md](validation/DATABASE-SELECTOR-LIVE-TEST.md)) with two registered databases that hold the same report tables: switching shows each database's rows, the `metadata.databases` listing narrows the options, and an access scope that does not grant a database returns `403` | Calling the database selector verified beyond mocked tests | Unassigned; needs a test backend with two registered databases. Production use also needs access scopes that grant each listed database, plus `listDatabases` for the narrowed list (backend configuration owner) |
-| S1 (39) | Scope for the chart engine: which charts need multi-series, which formatting and interactions, whether chart export is wanted, and acceptance criteria for each | Starting 39 | Product owner (Unassigned) |
+| S1 (39) | Scope the remaining chart-engine work: which charts need multi-series data and which additional interactions are required, with acceptance criteria for each | Completing 39 | Product owner (Unassigned) |
 | E3 | Confirmation that no API-key integration still calls the retired resource ID `widgets/TOP-10-month-Wise-Category-wise` (inventory R5) | Releasing `15200c5` on its own | API owner. Until it is confirmed, deploy the frontend and backend together |
 
 ## Planned work
@@ -52,7 +56,7 @@ These items are not frontend implementation tasks. Do not investigate them again
 | ID | Workstream | Status | Deliverable / remaining scope |
 | --- | --- | --- | --- |
 | 43 | Authentication and roles | **Partially completed** | Done: backend-session sign-in/sign-out, setup gate, protected and admin-only routes, cross-tab session sync, per-user state isolation, and frontend user management. Remaining: role-differentiated data UI, **blocked** with 37 (`data-operator` is not assignable while `write` is `false`) |
-| 39 | Chart engine | **Pending**, Next. Starts with scope decision S1 | Basic bar/line/pie exists. Remaining: multi-series configuration, formatting, accessibility, interactions, and chart export. None of these has acceptance criteria yet |
+| 39 | Chart engine | **Partially completed**. Remaining scope starts with S1 | Completed: Column/Bar, Line, Area, Pie, Doughnut, Treemap and Radial Bar; responsive formatting; labels/legends/tooltips; accessible summaries; customization; PNG/SVG/CSV/Excel export. Remaining: multi-series configuration and any additional interactions selected by S1 |
 | 40 | Dashboard builder | **Pending** | Interactive builder and a saved dashboard model. Dashboards are authored JSON today |
 | 42 | Report scheduler | **Blocked** | Needs a backend scheduling and delivery contract first (owner: backend, Unassigned). No frontend-only implementation is claimed |
 | 44 | Audit | **Blocked** | Waits on 37's mutation contract (and 37's Q7 asks whether audit must precede writes). Identity now exists (43) |
