@@ -1,4 +1,4 @@
-# Supported features
+# Capability matrix
 
 Only implemented frontend behavior appears in this inventory. Backend capabilities that are not exposed are listed separately.
 
@@ -98,4 +98,4 @@ Only implemented frontend behavior appears in this inventory. Backend capabiliti
 - Hosting under a URL sub-path, or runtime (post-build) API URL configuration.
 - Saved dashboard views, synchronized saved reports, or saved-report rename/update.
 
-See [Backend capability matrix](BACKEND-CAPABILITY-MATRIX.md) for mode-by-mode details and [Roadmap](ROADMAP.md) for planned work.
+See [Backend capability matrix](BACKEND-CAPABILITY-MATRIX.md) for mode-by-mode details, [Limitations](Limitations.md) for operational boundaries, and [Roadmap](Roadmap.md) for planned work.

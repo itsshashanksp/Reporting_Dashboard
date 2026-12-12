@@ -5,7 +5,7 @@ executable frontend code in this repository; Framework capability, plans, or
 configuration alone never make an item complete. Backend work appears here only
 as an external dependency.
 
-Last reconciled: 2026-11-02, against `main` at `5aa7cc5` (Git history,
+Last reconciled: 2026-12-12, against `main` at `2faa159` (Git history,
 source, tests, and the previous roadmap versions).
 
 ## Status vocabulary
@@ -13,10 +13,11 @@ source, tests, and the previous roadmap versions).
 | Status | Meaning |
 | --- | --- |
 | **Completed** | Implemented, with source and test (or verification) evidence |
-| **Partially completed** | Some of the stated scope is implemented; the remainder is listed |
-| **Pending** | Not yet implemented |
+| **In Progress** | Some scope is implemented or verification/documentation remains; the remainder is listed |
+| **Planned** | Accepted future scope that has not started |
+| **On Hold** | Work is intentionally paused and must not be restarted without a decision |
 | **Blocked** | A named external dependency prevents progress |
-| **Needs verification** | Implemented, but the evidence needed to call it complete is missing |
+| **Deferred** | Intentionally postponed with no active delivery commitment |
 
 An item is completed only when runtime behavior, validation, tests, accessibility, documentation, and backend-contract alignment land together.
 
@@ -30,7 +31,7 @@ An item is completed only when runtime behavior, validation, tests, accessibilit
 
 | ID | Workstream | Status | Deliverable | Done when |
 | --- | --- | --- | --- | --- |
-| 47 | Configurable dashboard date-filter behavior | **Needs verification** | `dateFilterBehavior` (`required`/`optional`), per-widget `filterFields`, required-filter gating, and an applied-range indicator | E1 is done, and the Bill, Sales, Purchases, and Receipts dashboards return correct totals and inclusive range boundaries against SQL Server |
+| 47 | Configurable dashboard date-filter behavior | **In Progress** (implementation complete; live verification remains) | `dateFilterBehavior` (`required`/`optional`), per-widget `filterFields`, required-filter gating, and an applied-range indicator | E1 is done, and the Bill, Sales, Purchases, and Receipts dashboards return correct totals and inclusive range boundaries against SQL Server |
 | 37 | Report actions: single-row insert/update/delete on eligible JSON Query reports | **Blocked**: design drafted 2026-10-16; implementation waits on the Gate 0 decisions (D2, Q1, Q2, Q3, Q6, Q8), all *Awaiting owner decision* and Unassigned. `frontendCapabilities.write` stays `false` | 1) Agreed [design](design/REPORT-ACTIONS.md) (Gate 0: Q1–Q3, Q6, Q8; D2). 2) A validated `actions` report schema. 3) Request builders. 4) Selection, dialogs, and confirmation UI behind `frontendCapabilities.write`. 5) `write` enabled together with backend `FrontendCapabilityPolicy::WRITE` (D1) | Design acceptance criteria 1–11 pass in the suite; criterion 12 is verified on an approved test database (D4); the `data-operator` role is assignable; docs and changelog are updated. Upsert, bulk edits, dashboards, and SQL Resource reports are out of scope unless Q2 decides otherwise |
 
 Evidence for 47: commits `6cfe17e`, `a50396b`, `73a0a75`, and `15200c5`; source `src/engine/DashboardEngine/dateFilterBehavior.ts` and `filterFields.ts`; tests `src/pages/__tests__/DashboardDateFilterBehavior.test.tsx`, `DashboardRequiredRange.test.tsx`, `src/engine/DashboardEngine/__tests__/dateFilterBehavior.test.ts`, `filterFields.test.ts`, and `src/components/Dashboard/__tests__/filterFieldsRequests.test.tsx`.
@@ -55,21 +56,21 @@ These items are not frontend implementation tasks. Do not investigate them again
 
 | ID | Workstream | Status | Deliverable / remaining scope |
 | --- | --- | --- | --- |
-| 43 | Authentication and roles | **Partially completed** | Done: backend-session sign-in/sign-out, setup gate, protected and admin-only routes, cross-tab session sync, per-user state isolation, and frontend user management. Remaining: role-differentiated data UI, **blocked** with 37 (`data-operator` is not assignable while `write` is `false`) |
-| 39 | Chart engine | **Partially completed**. Remaining scope starts with S1 | Completed: Column/Bar, Line, Area, Pie, Doughnut, Treemap and Radial Bar; responsive formatting; labels/legends/tooltips; accessible summaries; customization; PNG/SVG/CSV/Excel export. Remaining: multi-series configuration and any additional interactions selected by S1 |
-| 40 | Dashboard builder | **Pending** | Interactive builder and a saved dashboard model. Dashboards are authored JSON today |
+| 43 | Authentication and roles | **In Progress** | Done: backend-session sign-in/sign-out, setup gate, protected and admin-only routes, cross-tab session sync, per-user state isolation, and frontend user management. Remaining: role-differentiated data UI, **blocked** with 37 (`data-operator` is not assignable while `write` is `false`) |
+| 39 | Chart engine | **In Progress**. Remaining scope starts with S1 | Completed: Column/Bar, Line, Area, Pie, Doughnut, Treemap and Radial Bar; responsive formatting; labels/legends/tooltips; accessible summaries; customization; PNG/SVG/CSV/Excel export. Remaining: multi-series configuration and any additional interactions selected by S1 |
+| 40 | Dashboard builder | **Planned** | Interactive builder and a saved dashboard model. Dashboards are authored JSON today |
 | 42 | Report scheduler | **Blocked** | Needs a backend scheduling and delivery contract first (owner: backend, Unassigned). No frontend-only implementation is claimed |
 | 44 | Audit | **Blocked** | Waits on 37's mutation contract (and 37's Q7 asks whether audit must precede writes). Identity now exists (43) |
-| 45 | Favorites | **Pending**, awaiting decision | Decide between local and account-backed ownership, and how data migrates (product owner, Unassigned). Account-backed favorites would also need a backend API |
-| 46 | Report designer | **Pending** | Must emit only validated JSON Query structures, or minimal discovered SQL Resource references plus normalized presentation. It must never emit SQL text |
+| 45 | Favorites | **Planned**, awaiting decision | Decide between local and account-backed ownership, and how data migrates (product owner, Unassigned). Account-backed favorites would also need a backend API |
+| 46 | Report designer | **Planned** | Must emit only validated JSON Query structures, or minimal discovered SQL Resource references plus normalized presentation. It must never emit SQL text |
 
 ## Deferred
 
 | ID | Workstream | Status | Reason |
 | --- | --- | --- | --- |
-| 41 | Drill down | **Pending (paused)** | The workspace project context records drill-down as paused while SQL Resource execution is stabilized. There is no drill-down code in `src/` |
-| 38 | Email report | **Pending (deferred, last)** | Kept until the scheduling (42) and delivery APIs are defined |
-| — | Column personalization | **Pending (deferred)** | Column chooser, show/hide/reset, and persisted width/order/visibility. It was implemented in `de6df7d` and removed before any release on 2026-10-16, at the owner's request. It may be implemented again later; that commit holds the previous implementation and tests |
+| 41 | Drill down | **On Hold** | The workspace project context records drill-down as paused while SQL Resource execution is stabilized. There is no drill-down code in `src/` |
+| 38 | Email report | **Deferred** | Kept until the scheduling (42) and delivery APIs are defined |
+| — | Column personalization | **Deferred** | Column chooser, show/hide/reset, and persisted width/order/visibility. It was implemented in `de6df7d` and removed before any release on 2026-10-16, at the owner's request. It may be implemented again later; that commit holds the previous implementation and tests |
 
 ## Completed
 
@@ -77,7 +78,7 @@ These items are not frontend implementation tasks. Do not investigate them again
 | --- | --- | --- | --- |
 | — | Core report pipeline: AG Grid rendering, toolbar, export, definition/column/filter engines, server filtering, sorting and pagination, grouping display, saved reports | Completed | `8fd607e` through `6b743c3`; tests in `src/engine/**/__tests__`, `src/components/Grid/__tests__` |
 | — | Configurable dashboards and widgets (report, stat, table, chart) | Completed | `fc90ba4`, `06ec694`, `96dd2d3` (inline widgets); `src/components/Dashboard/__tests__` |
-| — | Automated test suite and GitHub Actions CI | Completed | `ed46ccd`; `.github/workflows/frontend-ci.yml`; latest local run 2026-10-16 (working tree): 53 files / 513 tests, lint, typecheck, and build passed |
+| — | Automated test suite and GitHub Actions CI | Completed | `ed46ccd`; `.github/workflows/frontend-ci.yml`; DOCS-0021 local verification on 2026-12-12: 84 files / 850 tests, configuration audit, lint, typecheck, and build passed |
 | 36 | Report layout and responsive UX (includes the earlier "UI/UX cleanup") | Completed | `e7f4ab2`, `1f6371b`, `4a4b34c`, `4c5e061`: shared report/table frame, mobile cards, pull-to-refresh, portaled More/Export sheet |
 | 36A | Backend read-capability alignment and cleanup | Completed | `04573fb`, `4c5e061`: JSON Query and SQL Resource contracts, validation, removal of the dead SQL parser, error details |
 | — | Query configuration normalization (top-level `columns`/`filters`/`sort`; derived `execution`) | Completed | `f3c9039`, `a7b8f1f`, `324fd82`; `src/config/__tests__/configurationSeparation.test.ts` |
@@ -90,6 +91,8 @@ These items are not frontend implementation tasks. Do not investigate them again
 | R3 | Paginated report "Export all" | Completed for implementation and automated tests (`de6df7d`, 2026-10-16); live-backend check V1 outstanding | `ReportViewer` "Export all" pages through the shared `fetchAllRowsForExport` (1,000-row pages, page-size fallback, 100,000-row cap, progress). It refuses repeated pages, pages that overrun the total, and totals that change mid-export, instead of exporting duplicates or gaps. Tests: `src/pages/__tests__/ReportViewerExportAllPagination.test.tsx` and the "export batch integrity" cases in `fetchAllRows.test.ts`. Not yet run against a live backend |
 | — | Runtime database selector (reports) | Completed; live check V3 outstanding | Opt-in `databaseSelection: true`; the authorized `metadata.databases` result is the sole source of IDs, labels, and the initial selection. Nothing is requested while unresolved or denied. Selection reaches every report request and All-rows export; caches are per database and cleared on identity changes. |
 | — | Runtime database selector (dashboards) | Completed; live check V3 outstanding | Opt-in `databaseSelection: true`; backend-owned discovery is shared with reports. Widgets without their own database inherit the selection, pinned widgets keep theirs, and a running table export is cancelled on switch. |
+| DOCS-0020 | Documentation modernization and example validation | Completed | Product identity, source-verified references, public examples, feature registry coverage, and documentation audit baseline at `2faa159` |
+| DOCS-0021 | Product documentation and operational handover | Completed in the current documentation worktree; approval remains organizational | Product/requirements/security/integration/operations/limitations references, canonical status documents, and eight Draft/Pending Approval SOPs; no production source or release version changes |
 
 ## Removed, superseded, or not supported
 
@@ -115,6 +118,7 @@ These items are not frontend implementation tasks. Do not investigate them again
 | 10 | 2026-10-16 | Database selector extended to dashboards (completed; V3 now covers both) |
 | 11 | 2026-10-16 | Report and dashboard selection unified: no `default`, backend registry decides the initial database; V3 procedure updated |
 | 12 | this revision | Column personalization removed before release (now deferred); V2 dropped |
+| 13 | 2026-12-12 (DOCS-0021) | Status vocabulary normalized; DOCS-0020/0021 documentation milestones added without reopening completed product phases |
 
 Use the current numbers when you refer to items. If an older document cites "42 Role-based UI", it means today's 43.
 

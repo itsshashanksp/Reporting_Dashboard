@@ -25,7 +25,7 @@ Run `npm run config:audit`, the full tests, type checking, lint, production buil
 
 - Keep changes scoped to the frontend repository.
 - For substantial features, discuss the intended behavior before investing in a large implementation.
-- Read the [architecture](docs/ARCHITECTURE.md), including its [ownership boundary](docs/ARCHITECTURE.md#ownership-boundary), and the [roadmap](docs/ROADMAP.md) so you don't restart completed work.
+- Read the [architecture](docs/ARCHITECTURE.md), including its [ownership boundary](docs/ARCHITECTURE.md#ownership-boundary), and the [roadmap](docs/Roadmap.md) so you don't restart completed work.
 - Never commit credentials, local `.env` files, generated builds, or coverage artifacts.
 - Report suspected vulnerabilities privately to the repository maintainers. Do
   not include credentials, exploit data, or private deployment details in a

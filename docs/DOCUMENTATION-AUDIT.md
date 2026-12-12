@@ -1,7 +1,8 @@
 # Documentation audit inventory
 
-This inventory records the DOCS-0020 review of Dashboard documentation and
-public examples. It describes repository state as reviewed on 2026-11-02. A
+This inventory records the DOCS-0020 review of Dashboard documentation and the
+DOCS-0021 operational handover. The source baseline was reconciled again on
+2026-12-12 at `2faa159`. A
 document marked **retained** was checked against the implementation and remains
 the canonical or useful focused reference; it was not rewritten merely for
 stylistic uniformity.
@@ -15,7 +16,7 @@ stylistic uniformity.
 | Dashboard and widget behavior | [Dashboards and widgets](DASHBOARDS.md) |
 | Frontend request subset | [Frontend API reference](API-REFERENCE.md) |
 | Complete HTTP/API contract | Framework [`docs/API.md`](https://github.com/sigmasoftwaresolutions/Framework/blob/main/docs/API.md) |
-| Implemented/planned status | [Supported features](SUPPORTED.md) and [Roadmap](ROADMAP.md) |
+| Implemented/planned status | [Capability matrix](Capability-Matrix.md) and [Roadmap](Roadmap.md) |
 | Public example catalog | [Examples](EXAMPLES.md) and [example matrix](EXAMPLE-CAPABILITY-MATRIX.md) |
 | Release history | [`CHANGELOG.md`](../CHANGELOG.md) |
 
@@ -28,6 +29,8 @@ stylistic uniformity.
 | `CHANGELOG.md` | Unreleased history | Retained; version statement aligned with `1.0.0-dev`; historical entries preserved |
 | `LICENSE` | License terms | Retained unchanged |
 | `docs/README.md` | Documentation navigation | Updated with canonical ownership and this inventory |
+| `docs/Product-Overview.md` | Product and audience handover | Added by DOCS-0021; links implemented surfaces to canonical details |
+| `docs/System-Requirements.md` | Build, runtime, backend and hosting prerequisites | Added by DOCS-0021; distinguishes automated from environment qualification |
 | `docs/GETTING-STARTED.md` | Installation and first run | Repository URL and Framework terminology corrected |
 | `docs/DEVELOPMENT.md` | Developer workflow | Retained; commands and schema workflow match the repository |
 | `docs/TESTING.md` | Validation and CI | Retained; commands match `package.json` and workflow configuration |
@@ -43,8 +46,8 @@ stylistic uniformity.
 | `docs/DASHBOARDS.md` | Dashboard/widget reference | Retained; shared/local filters, database context, and presentation switching verified |
 | `docs/FEATURES.md` | Runtime behavior | Retained; grid, export, database, chart, cache, and saved-view behavior reviewed |
 | `docs/FEATURE-COVERAGE.md` | Ignored local runtime coverage | Retained as a deployment-fixture matrix, distinct from public examples |
-| `docs/SUPPORTED.md` | Capability boundary | Current chart, export and configurable-pagination coverage corrected; proposed features remain separated from implemented behavior |
-| `docs/ROADMAP.md` | Planned and completed work | Current product terminology and chart-engine status corrected; historical decisions preserved |
+| `docs/Capability-Matrix.md` | Capability boundary | Renamed from `SUPPORTED.md`; current chart, export and configurable-pagination coverage remains separated from proposed features |
+| `docs/Roadmap.md` | Planned and completed work | Renamed from `ROADMAP.md`; historical phases and decisions preserved |
 | `docs/design/REPORT-ACTIONS.md` | Proposed write UX | Retained explicitly as a design, not implemented behavior; write remains disabled |
 
 ## API, security, and operations
@@ -55,6 +58,11 @@ stylistic uniformity.
 | `docs/QUERY-MODES.md` | JSON Query and SQL Resource modes | Framework terminology corrected; ownership and merge rules retained |
 | `docs/AUTHENTICATION.md` | Session, roles, user management | Capability effects and backend authority clarified |
 | `docs/DEPLOYMENT.md` | Static hosting | Product/API terminology corrected; unverified server examples remain labelled |
+| `docs/Security-Architecture.md` | Trust, data, browser state and residual-risk boundaries | Added by DOCS-0021; does not claim infrastructure controls |
+| `docs/Backend-Integration.md` | Client request lifecycle and Framework ownership | Added by DOCS-0021; preserves the independent product/API boundary |
+| `docs/Deployment-and-Operations.md` | Operational responsibility and lifecycle entry point | Added by DOCS-0021; delegates procedures to `docs/sop/` |
+| `docs/Limitations.md` | Canonical operational and qualification constraints | Added by DOCS-0021; separates current limits from roadmap work |
+| `docs/sop/README.md` and `SOP-001`–`SOP-008` | Controlled operational procedures | Added by DOCS-0021; all Draft/Pending Approval with unset effective dates |
 | `docs/BACKEND-CAPABILITY-MATRIX.md` | Point-in-time backend alignment | Retained as a dated audit, not the current canonical API contract |
 | `docs/security/Frontend-Query-Source-Inventory.md` | Historical source audit | Retained because it records deployment-specific findings and commit context |
 | `docs/validation/DATABASE-SELECTOR-LIVE-TEST.md` | Manual live test | Retained; clearly identifies uncompleted environment validation |
@@ -74,12 +82,17 @@ stylistic uniformity.
 
 ## Consolidation decisions
 
-No documents were renamed, merged, or removed. The apparent overlaps have
-different responsibilities: `FEATURES.md` describes runtime behavior,
-`FEATURE-COVERAGE.md` records ignored local deployment fixtures,
-`EXAMPLE-CAPABILITY-MATRIX.md` records tracked public examples, and
-`SUPPORTED.md` defines the implemented boundary. Cross-links now identify the
-canonical source instead of duplicating those contracts.
+DOCS-0021 renamed `SUPPORTED.md` to `Capability-Matrix.md` and `ROADMAP.md` to
+`Roadmap.md`, then updated their links. Detailed DOCS-0020 references remain
+because they have distinct contracts: `FEATURES.md` describes runtime behavior,
+`FEATURE-COVERAGE.md` records ignored local deployment fixtures, and
+`EXAMPLE-CAPABILITY-MATRIX.md` records tracked public examples.
+
+The added product, requirements, security, backend-integration, operations, and
+limitations documents provide handover entry points and link to those detailed
+contracts rather than replacing their schema-level content. Eight operational
+procedures live under `docs/sop/`; all are Draft and Pending Approval, with no
+fabricated approver, effective date, review interval, RTO/RPO, or service target.
 
 ## Publication and validation boundary
 

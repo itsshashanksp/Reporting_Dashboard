@@ -13,8 +13,9 @@ npm run build
 
 Use `npm test -- --watch` while developing, or `npm test -- <path-or-name>` to run a subset. `npm run typecheck` checks both the application project (`tsconfig.app.json`) and the Node/tooling project (`tsconfig.node.json`). The root `tsconfig.json` only lists project references, so a bare `tsc --noEmit` checks no files. `tooling/typecheckConfig.test.ts` enforces this, and also checks that the README, CONTRIBUTING, and these guides document `npm run typecheck`.
 
-Current Phase 3.5 baseline: 64 test files and 637 tests pass; lint, typecheck,
-and build pass. The build continues to warn that the main chunk exceeds 500 kB.
+Verified DOCS-0021 baseline (2026-12-12): 84 test files and 850 tests pass;
+configuration audit, lint, typecheck, and build pass. The build continues to
+warn that the main chunk exceeds 500 kB.
 
 ## What is covered
 
@@ -46,4 +47,4 @@ Automated tests do not cover these; check them in a browser: responsive layout, 
 
 `.github/workflows/frontend-ci.yml` runs on every push and pull request: Node 22, `npm ci`, then test, lint, typecheck, and build.
 
-[Development](DEVELOPMENT.md) · [Supported behavior](SUPPORTED.md)
+[Development](DEVELOPMENT.md) · [Capability matrix](Capability-Matrix.md)

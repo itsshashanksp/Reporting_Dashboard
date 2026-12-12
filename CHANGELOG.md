@@ -10,14 +10,6 @@ Commit hashes refer to this repository. Entries are grouped by type; within a gr
 
 ## Unreleased
 
-### Breaking / migration notes
-
-- **Authentication is required.** Every application route now needs a backend session with `frontendAccess` (`c2dbb76`, `028e596`). A deployment must use a backend that implements the `setup.status` and `auth.*` actions described in [Authentication](docs/AUTHENTICATION.md).
-- **Production API URL.** `npm run build` now fails when `VITE_API_URL` is a loopback, invalid, or non-http(s) URL. `.env.production` sets `/api` (`72dd668`).
-- **Saved report views are per user.** Views are stored under `generic-report-saved-reports:user:<username>`, and the old shared key `generic-report-saved-reports` is deleted. Views saved before this change are not migrated (`983ee7d`).
-- **The released resource ID `widgets/TOP-10-month-Wise-Category-wise` is no longer used.** The Bill and Sales dashboards use `widgets/sales-top-10-month-wise-category-wise`. Deploy the frontend and backend together (`15200c5`; see roadmap E3).
-- **Excel export library.** `xlsx@0.18.5` was replaced by `write-excel-file`, and the AG Grid Enterprise module was removed (`983ee7d`).
-
 ### Added
 
 - Added a compact, generic example library for reports, dashboards, reusable
@@ -41,6 +33,16 @@ Commit hashes refer to this repository. Entries are grouped by type; within a gr
 
 ### Changed
 
+#### Migration notes
+
+- **Authentication is required.** Every application route now needs a backend session with `frontendAccess` (`c2dbb76`, `028e596`). A deployment must use a backend that implements the `setup.status` and `auth.*` actions described in [Authentication](docs/AUTHENTICATION.md).
+- **Production API URL.** `npm run build` now fails when `VITE_API_URL` is a loopback, invalid, or non-http(s) URL. `.env.production` sets `/api` (`72dd668`).
+- **Saved report views are per user.** Views are stored under `generic-report-saved-reports:user:<username>`, and the old shared key `generic-report-saved-reports` is deleted. Views saved before this change are not migrated (`983ee7d`).
+- **The released resource ID `widgets/TOP-10-month-Wise-Category-wise` is no longer used.** The Bill and Sales dashboards use `widgets/sales-top-10-month-wise-category-wise`. Deploy the frontend and backend together (`15200c5`; see roadmap E3).
+- **Excel export library.** `xlsx@0.18.5` was replaced by `write-excel-file`, and the AG Grid Enterprise module was removed (`983ee7d`).
+
+#### Product and configuration
+
 - Application-owned JSON is now local and ignored; tracked examples replace
   embedded application configuration. Empty configuration and a missing menu
   are supported without a hardcoded dashboard route.
@@ -54,11 +56,22 @@ Commit hashes refer to this repository. Entries are grouped by type; within a gr
 - Frontend JSON request validation was aligned with the backend public SELECT contract, including operators, joins, grouping, HAVING, functions, subqueries, CTEs, sorting, and pagination.
 - The default page size and the examples were standardized on 10 records per page.
 
-### Improved
+#### Reliability and usability
 
 - Backend error status, code, and details are preserved in `ApiClientError`.
 - Numeric runtime filter values are normalized, while typed select and boolean values are kept.
 - Reports, dashboard tables, and report widgets share one table frame, mobile cards, sort controls, and pagination.
+
+#### Documentation
+
+- DOCS-0021 established the product and operational handover layer: product,
+  requirements, security, integration, deployment/operations, limitations, a
+  normalized capability matrix and roadmap, plus eight separate draft SOPs.
+  Application code, versions, capability values, dependencies, CI behavior,
+  and public example schemas were not changed.
+- 2026-10-16: the documentation was consolidated. It adds [Authentication](docs/AUTHENTICATION.md), [Deployment and hosting](docs/DEPLOYMENT.md), [Troubleshooting](docs/TROUBLESHOOTING.md), validated example files in [`examples/`](examples/), and the environment-variable reference. The roadmap was reconciled with Git history. SQL/JSON separation, Reports, and Widgets were merged into Architecture, Configuration, and Dashboards. Stale statements were corrected: the saved-view storage key, the derived `execution` filter shape (no `expression`), and authentication being "not implemented".
+- Stale and hypothetical examples were replaced with backend-verified JSON requests and discovered `widgets/...` SQL Resource IDs.
+- Explicit supported, unsupported, limitation, roadmap, and ownership boundaries were added.
 
 ### Security
 
@@ -66,6 +79,13 @@ Commit hashes refer to this repository. Entries are grouped by type; within a gr
 - "Export all" is capped at 100,000 rows, and reports refuse an incomplete export result (`983ee7d`).
 - Only real fetch failures are reported as network errors. Programming errors show a generic message (`983ee7d`).
 - The production frontend was hardened: credentials are included, and CSRF is limited to protected actions (`1c982c1`).
+
+### Deprecated
+
+- `databaseSelection: true` remains accepted for legacy report and dashboard
+  definitions. New deployments control selector visibility through application
+  Settings; explicit database properties and runtime selection retain their
+  documented precedence.
 
 ### Removed
 
@@ -86,12 +106,6 @@ Commit hashes refer to this repository. Entries are grouped by type; within a gr
 - Numeric string values sort numerically (`ebdf082`), decimal strings format correctly (`9d2d2e4`, `6af090c`), and null values render as an em dash (`7e20f70`).
 - NULL runtime filters omit `value`, matching the backend contract.
 - Mobile More/Export sheets render outside clipping/transform contexts through the existing menu portal.
-
-### Documentation
-
-- 2026-10-16: the documentation was consolidated. It adds [Authentication](docs/AUTHENTICATION.md), [Deployment and hosting](docs/DEPLOYMENT.md), [Troubleshooting](docs/TROUBLESHOOTING.md), validated example files in [`examples/`](examples/), and the environment-variable reference. The roadmap was reconciled with Git history. SQL/JSON separation, Reports, and Widgets were merged into Architecture, Configuration, and Dashboards. Stale statements were corrected: the saved-view storage key, the derived `execution` filter shape (no `expression`), and authentication being "not implemented".
-- Stale and hypothetical examples were replaced with backend-verified JSON requests and discovered `widgets/...` SQL Resource IDs.
-- Explicit supported, unsupported, limitation, roadmap, and ownership boundaries were added.
 
 ## History before this changelog
 

@@ -1,6 +1,6 @@
 # Backend capability matrix
 
-**Point-in-time record.** This matrix documents the backend read-capability alignment (roadmap 36A, commits `04573fb` and `4c5e061`, 2026-09-12). "Before" and "after" refer to that change. Rows that later work changed are marked *(updated 2026-10-16)*; for the current frontend boundary, use [Supported features](SUPPORTED.md).
+**Point-in-time record.** This matrix documents the backend read-capability alignment (roadmap 36A, commits `04573fb` and `4c5e061`, 2026-09-12). "Before" and "after" refer to that change. Rows that later work changed are marked *(updated 2026-10-16)*; for the current frontend boundary, use the [capability matrix](Capability-Matrix.md).
 
 This inventory was verified against the backend documentation and the public validators, normalizer, controllers, repositories, discovery resolver, legacy compatibility registry, and response envelope. “Configured” means a frontend author can place the capability in a report/widget JSON request. “Runtime UI” means an end user can change it in the current interface.
 

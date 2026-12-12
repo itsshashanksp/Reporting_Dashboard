@@ -9,7 +9,7 @@ Status: **Draft for decision**, 2026-10-16. Nothing in this document is implemen
 | Roadmap v1 (`ed46ccd`, 2026-09-07) | "37 Report Actions — Planned". No scope given |
 | Roadmap v3 (`04573fb`, 2026-09-12) | "Define frontend mutation UX and a safe resource/action schema before exposing backend insert/update/delete/upsert; none are currently supported" |
 | Roadmap, current | Deliverable: a design for the mutation UX plus a safe resource/action schema, then an implementation behind `frontendCapabilities.write`; the `data-operator` role becomes assignable |
-| `docs/SUPPORTED.md` | "Report actions — Partially supported: Refresh, export, and local save; no write/CRUD actions" |
+| `docs/Capability-Matrix.md` | "Report actions — Partially supported: Refresh, export, and local save; no write/CRUD actions" |
 | `src/config/frontendCapabilities.ts` | `write: false` hides the `data-operator` role in User Management |
 | `src/api/client.ts` | `insert`, `update`, `delete`, `upsert` are already in the CSRF-protected action list; nothing sends them |
 | Roadmap 43, 44 | Role-differentiated data UI (43) and Audit (44) both wait on 37 |

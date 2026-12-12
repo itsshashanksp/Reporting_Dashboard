@@ -148,13 +148,15 @@ with the production validators. A successful build creates static output in
 
 - [Documentation map](docs/README.md)
 - [Getting started](docs/GETTING-STARTED.md)
+- [Product overview](docs/Product-Overview.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Security architecture](docs/Security-Architecture.md)
 - [Configuration reference](docs/CONFIGURATION.md)
 - [Dashboards and widgets](docs/DASHBOARDS.md)
 - [Feature behavior](docs/FEATURES.md)
 - [Query modes](docs/QUERY-MODES.md)
 - [Authentication and user management](docs/AUTHENTICATION.md)
-- [Deployment](docs/DEPLOYMENT.md)
+- [Deployment and operations](docs/Deployment-and-Operations.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Documentation audit inventory](docs/DOCUMENTATION-AUDIT.md)
 
@@ -187,7 +189,8 @@ predictable. See [Deployment and hosting](docs/DEPLOYMENT.md).
 - Live database, authorization, and deployment compatibility require validation
   in an approved non-production environment.
 
-The complete boundary is maintained in [Supported features](docs/SUPPORTED.md).
+The complete boundary is maintained in the [capability matrix](docs/Capability-Matrix.md)
+and [limitations register](docs/Limitations.md).
 
 ## Contributing
 

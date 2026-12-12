@@ -25,12 +25,29 @@ This is the only variable the source reads; there are no other `VITE_*` referenc
 - **Production rule.** `npm run build` fails if the value is a loopback host, invalid, has surrounding whitespace, or uses a non-http(s) scheme.
 - **Development.** When both the page and the API are on `localhost` or `127.0.0.1`, the client rewrites the API host to match the page, so the `SameSite=Lax` session cookie is still sent.
 
-Other settings that live in source rather than in the environment:
+## Application configuration
+
+These typed values are build-time application configuration. They are not
+runtime JSON and are not fetched from Framework:
 
 | Setting | File | Effect |
 | --- | --- | --- |
+| `APPLICATION_BRANDING` | `src/config/branding.ts` | Application/short/browser names, description, and optional favicon. Current product identity is **Dashboard** |
 | `APPLICATION_VERSION` | `src/config/version.ts` | Version label shown in the sidebar and on the login page (currently `1.0.0-dev`) |
 | `frontendCapabilities` | `src/config/frontendCapabilities.ts` | Which roles User Management can assign (see [Authentication](AUTHENTICATION.md#roles-in-this-frontend)) |
+| `configurationFeatureRegistry` | `src/config/featureRegistry.ts` | Human-readable index linking executable contracts to defaults, compatibility, examples, documentation, and audit coverage |
+
+`frontendCapabilities` currently enables read and user management while write
+is `false`. The resulting assignable roles are `application-administrator` and
+`read-only`; `data-operator` is intentionally absent. These flags control what
+Dashboard offers, not what Framework authorizes, and they do not revoke an
+existing backend identity. Role names and permission semantics must be changed
+only with a coordinated contract and security review.
+
+Dashboard and Framework have independent release versions. Do not copy one
+product's version into the other or infer compatibility from matching numbers.
+Changes to any file in this table require a rebuild and redeployment. Preserve
+the configured values unless the change is explicitly approved.
 
 ## Definition files
 
